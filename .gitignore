@@ -1,0 +1,7 @@
+# .gitignore
+.cache/
+__pycache__/
+.idea/
+*.jpg
+*.png
+.env

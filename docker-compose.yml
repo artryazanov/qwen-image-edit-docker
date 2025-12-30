@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    image: my-qwen-edit
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [ gpu ]
+    ports:
+      - "7860:7860"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    environment:
+      - PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+    ipc: host
+    restart: unless-stopped
